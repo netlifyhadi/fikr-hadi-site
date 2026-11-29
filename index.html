@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fikr Hadi - Conseils Pratiques, Santé, Argent & Vie Quotidienne</title>
+<meta name="description" content="Fikr Hadi : des conseils pratiques pour mieux vivre. Santé, argent, technologie et vie quotidienne, expliqués simplement.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+<style>
+header.hero{background:linear-gradient(135deg,#0f766e,#0ea5e9);color:white;padding:60px 20px;text-align:center;border-radius:0 0 20px 20px}
+header.hero h1{color:white;margin:0;font-size:42px}
+header.hero p{color:#e0f2fe;font-size:18px}
+.grid-articles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:white}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:15px}
+.badge{background:#0f766e;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
+nav a{font-weight:bold}
+footer{text-align:center;padding:30px;color:#666}
+</style>
+</head>
+<body>
+<nav class="container-fluid">
+<ul><li><strong><a href="/">Fikr Hadi</a></strong></li></ul>
+<ul><li><a href="/">Accueil</a></li><li><a href="/about.html">À Propos</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/admin/">✍️ Écrire un article</a></li></ul>
+</nav>
+
+<header class="hero">
+<h1>Fikr Hadi 💡</h1>
+<p>Des idées simples pour mieux vivre. Santé, Argent, Technologie & Vie Quotidienne.</p>
+<form action="/" method="get"><input type="search" placeholder="Rechercher un conseil..."></form>
+</header>
+
+<main class="container">
+<h2>📰 Derniers Articles</h2>
+<div id="articles" class="grid-articles"><p>Chargement des articles...</p></div>
+
+<h2 style="margin-top:40px">📂 Catégories</h2>
+<div>
+<a href="#" class="badge">Santé</a>
+<a href="#" class="badge">Argent</a>
+<a href="#" class="badge">Technologie</a>
+<a href="#" class="badge">Vie Quotidienne</a>
+</div>
+
+<h2 style="margin-top:40px">💡 Pourquoi Fikr Hadi ?</h2>
+<p>Nous expliquons les sujets compliqués avec des mots simples. Chaque article est écrit pour vous aider vraiment dans votre vie de tous les jours, en France, en Europe et partout dans le monde.</p>
+</main>
+
+<footer>
+<p>© 2026 Fikr Hadi - Tous droits réservés | <a href="/privacy.html">Politique de Confidentialité</a> | <a href="/contact.html">Contact</a></p>
+</footer>
+
+<script>
+async function loadPosts(){
+  try{
+    const res = await fetch('https://api.github.com/repos/netlifyhadi/fikr-hadi-site/contents/_posts');
+    const files = await res.json();
+    const container = document.getElementById('articles');
+    if(!Array.isArray(files) || files.length===0){
+      container.innerHTML = '<p>Aucun article pour le moment. Revenez bientôt !</p>';
+      return;
+    }
+    container.innerHTML = '';
+    for(let f of files.reverse()){
+      const r = await fetch(f.download_url);
+      const text = await r.text();
+      const titleMatch = text.match(/title:\s*(.*)/);
+      const descMatch = text.match(/description:\s*(.*)/);
+      const imgMatch = text.match(/image:\s*(.*)/);
+      const catMatch = text.match(/category:\s*(.*)/);
+      const title = titleMatch ? titleMatch[1].replace(/"/g,'') : f.name;
+      const desc = descMatch ? descMatch[1].replace(/"/g,'') : '';
+      const img = imgMatch ? imgMatch[1].trim() : 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800';
+      const cat = catMatch ? catMatch[1].trim() : 'Conseils';
+      const slug = f.name.replace('.md','');
+      container.innerHTML += `<article class="card"><img src="${img}"><div class="card-body"><span class="badge">${cat}</span><h3>${title}</h3><p>${desc}</p><a href="/article.html?post=${slug}">Lire la suite →</a></div></article>`;
+    }
+  }catch(e){ document.getElementById('articles').innerHTML='<p>Articles bientôt disponibles.</p>'; }
+}
+loadPosts();
+</script>
+</body>
+</html>
