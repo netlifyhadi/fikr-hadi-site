@@ -2,7 +2,7 @@
 title: "5 Astuces Simples Pour Économiser de l'Argent Chaque Mois"
 date: 2026-11-29
 category: Argent
-image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800"
+image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800"
 description: "Découvrez 5 astuces faciles pour économiser de l'argent sans vous priver. Des conseils pratiques pour mieux gérer votre budget."
 ---
 
