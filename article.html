@@ -8,6 +8,27 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
   <style>
     body {
+  background: #ffffff;
+  color: #111827;
+}
+
+h1, h2, h3, h4, p, li, small {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.card {
+  background: #1a1e26;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+/* الكتابة داخل البطاقة الداكنة تبقى بيضاء */
+.card, .card p, .card li {
+  color: #ffffff !important;
+}
+    body {
       background: #0f1115;
       color: #fff;
     }
